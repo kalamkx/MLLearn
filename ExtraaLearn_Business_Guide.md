@@ -13,10 +13,23 @@ The model learns from past lead records. It looks for patterns in a lead's profi
 3. It separates the historical records into a training group and a test group. The test group is held back to check how well the model performs on records it did not learn from.
 4. It compares several prediction approaches, including decision trees and groups of decision trees. It also tests adjusted versions of some approaches.
 5. It measures accuracy, precision, recall, and F1 score. The notebook emphasizes **recall**: finding as many leads who really convert as possible. This reflects the business assumption that missing a future customer is more costly than spending some time on a lead who does not convert.
-6. It saves the selected, tuned bagging model, including its data-preparation steps, as `backend_files/edtech_forcast.joblib`.
+6. It saves the model selected in `model_config.json`, including its data-preparation steps, as `backend_files/edtech_forcast.joblib`. The default selection is tuned bagging.
 7. It includes example code for a Flask API and a Streamlit screen so another application can submit lead details and receive a prediction.
 
 In plain terms, the model looks at examples from the past, learns patterns associated with conversion, and applies those patterns to a new lead.
+
+## Choosing a model
+
+Change the `model` value in `model_config.json` to choose which trained model is saved for the API:
+
+| Configuration value | Model |
+| --- | --- |
+| `decision_tree` | Decision Tree |
+| `tuned_decision_tree` | Decision Tree with adjusted settings |
+| `bagging` | Bagging Classifier |
+| `tuned_bagging` | Bagging Classifier with adjusted settings |
+
+The notebook trains and evaluates these candidates, then saves the configured choice to the same model file the API already loads. If running in Colab, put a copy of `model_config.json` beside `ExtraaLearn.csv` in the Google Drive folder used by the notebook. After changing the choice, rerun the notebook through the model-saving step and redeploy or restart the API to use the new model.
 
 ## Information used
 
